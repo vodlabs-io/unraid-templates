@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>VodLabs-Recorder</Name>
+  <Repository>ghcr.io/vodlabs-io/recorder:latest</Repository>
+  <Registry>https://github.com/vodlabs-io/recorder/pkgs/container/recorder</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/vodlabs-io/recorder/issues</Support>
+  <Project>https://vodlabs.io/</Project>
+  <Overview>Free live stream recorder. Follows the streamers you choose on TikTok, Twitch, YouTube, Kick and 50+ other platforms and records every broadcast to your array as an MP4, with a Web UI to manage it from any browser on your network.[br][br]After the first start, open the Unraid terminal and run: docker exec VodLabs-Recorder vod web url[br]It prints a sign-in link for the Web UI; replace localhost with your server's address. Never forward the port to the internet.[br][br]Source-available under the PolyForm Noncommercial License 1.0.0.</Overview>
+  <Category>MediaServer:Video Downloaders: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/vodlabs-io/unraid-templates/main/templates/vodlabs-recorder.xml</TemplateURL>
+  <License>PolyForm-Noncommercial-1.0.0</License>
+  <Icon>https://vodlabs.io/icon-512.png</Icon>
+  <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges --stop-timeout 120</ExtraParams>
+  <PostArgs/>
+  <Requires>The image has no shell. For the Web UI sign-in link, run "docker exec VodLabs-Recorder vod web url" in the Unraid terminal.</Requires>
+  <Config Name="Web UI port" Target="8080" Default="8080" Mode="tcp" Description="Web UI. Keep it on your local network." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Recordings" Target="/recordings" Default="/mnt/user/vods/" Mode="rw" Description="Where recordings are saved." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/vods/</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/vodlabs-recorder/config/" Mode="rw" Description="Settings, the streamer list and stored platform logins." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/vodlabs-recorder/config/</Config>
+  <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/vodlabs-recorder/cache/" Mode="rw" Description="Logs, thumbnails and scratch space for merges." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/vodlabs-recorder/cache/</Config>
+  <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Time zone, for folder names and schedules." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
+</Container>
