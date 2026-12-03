@@ -12,7 +12,7 @@
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/vodlabs-io/unraid-templates/main/templates/vodlabs-recorder.xml</TemplateURL>
   <License>PolyForm-Noncommercial-1.0.0</License>
-  <Icon>https://vodlabs.io/icon-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/vodlabs-io/unraid-templates/main/icons/vodlabs-recorder.png</Icon>
   <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges --stop-timeout 120</ExtraParams>
   <PostArgs/>
   <Requires>The image has no shell. For the Web UI sign-in link, run "docker exec VodLabs-Recorder vod web url" in the Unraid terminal.</Requires>
